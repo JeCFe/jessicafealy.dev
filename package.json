@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "serve out",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "jest --runInBand"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
@@ -22,9 +23,11 @@
     "react-intersection-observer": "^9.8.1",
     "react-markdown": "^10.1.0",
     "react-type-animation": "^3.2.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@jest/globals": "^29.7.0",
     "@svgr/webpack": "^8.1.0",
     "@types/node": "^20",
     "@types/react": "^18",

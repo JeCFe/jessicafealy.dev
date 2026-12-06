@@ -37,8 +37,7 @@ Pages CMS edits JSON content through `.pages.yml`.
 - `npm run lint`: run ESLint.
 - `npm run build`: build and export the site to `out/`.
 - `npm start`: serve the existing `out/` directory; build it first.
-- There is no configured test script or checked-in test suite. Jest is installed,
-  but do not assume `npm test` works.
+- `npm test`: run the Jest content validation and loader tests in `content/`.
 
 ## Where changes belong
 
@@ -56,13 +55,16 @@ Pages CMS edits JSON content through `.pages.yml`.
   `types.ts` for project and content-block types.
 - `data/professional-projects.json`: CMS-managed professional-project section copy,
   navigation and shared labels; keep it outside the individual project collection.
-- `content/index.ts`: filesystem loading, validation, ordering and publication
-  filtering for professional projects.
+- `content/index.ts`: filesystem loading, validation errors, ordering and publication
+  filtering for professional projects and blog posts.
+- `content/schemas.ts`: Zod validation rules; the content types are inferred from
+  these schemas. Keep the validation and loader tests in `content/` current.
 - `.pages.yml`: CMS fields, collections and media configuration.
 - `assets/`: SVGs imported as React components through the asset barrels.
 - `public/`: files served by public URL, including uploaded images and videos.
 - `app/globals.css` and `tailwind.config.ts`: global styling and theme extensions.
-- `.github/workflows/deploy.yml`: lint, build and GitHub Pages deployment.
+- `.github/workflows/ci.yml`: lint, Jest tests and the static build on Node.js 22
+  for pull requests and pushes to `main`, with the exported site saved as an artifact.
 
 ## Code conventions
 
@@ -102,7 +104,7 @@ Pages CMS edits JSON content through `.pages.yml`.
   eligible for the site: `showInCarousel` controls homepage inclusion and
   `hasWriteUp` controls write-up routes. Higher `order` values appear first.
 - The loader validates all project JSON files, including drafts, before filtering.
-  Keep drafts valid too. Use `content/index.ts` as the source for validation rules.
+  Keep drafts valid too. Use `content/schemas.ts` as the source for validation rules.
 - A project image requires `imageAlt`; `linkLabel` requires `linkHref`. Write-up
   blocks use `type: "markdown"`, `"image"` or `"video"`: Markdown needs `content`,
   images need `image`, `alt` and `caption`, and videos need `video` and `caption`
