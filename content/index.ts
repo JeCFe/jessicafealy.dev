@@ -159,11 +159,6 @@ const readBlogPost = (filename: string): BlogPost => {
   if (post.heroImage && !post.heroAlt?.trim()) {
     throw new Error(`${source}: heroAlt is required when heroImage is set.`);
   }
-  if (post.heroImage && !post.heroCaption?.trim()) {
-    throw new Error(
-      `${source}: heroCaption is required when heroImage is set.`,
-    );
-  }
   if (!Array.isArray(post.content) || post.content.length === 0) {
     throw new Error(
       `${source}: content must be a list with at least one block.`,
