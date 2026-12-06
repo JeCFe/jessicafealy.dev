@@ -8,8 +8,8 @@ import siteData from "./site.json";
 
 const navData = [
   { text: aboutData.heading, id: "about" },
-  { text: engineeringApproachData.heading, id: "engineering-approach" },
   { text: experienceData.heading, id: "experience" },
+  { text: engineeringApproachData.heading, id: "engineering-approach" },
   {
     text: professionalProjectsData.navigationLabel,
     id: "professional-projects",

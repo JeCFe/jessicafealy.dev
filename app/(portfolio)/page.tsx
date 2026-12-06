@@ -36,14 +36,7 @@ const Home = () => {
       >
         <MarkdownContent content={aboutData.body} />
       </Section>
-      <Section
-        id="engineering-approach"
-        heading={engineeringApproach.heading}
-        eyebrow="02"
-      >
-        <EngineeringApproach items={engineeringApproach.items} />
-      </Section>
-      <Section id="experience" heading={experienceData.heading} eyebrow="03">
+      <Section id="experience" heading={experienceData.heading} eyebrow="02">
         <div className="space-y-12">
           {experienceData.items
             .filter(({ published, volunteer }) => published && !volunteer)
@@ -77,6 +70,13 @@ const Home = () => {
             </div>
           </div>
         )}
+      </Section>
+      <Section
+        id="engineering-approach"
+        heading={engineeringApproach.heading}
+        eyebrow="03"
+      >
+        <EngineeringApproach items={engineeringApproach.items} />
       </Section>
       <Section
         id="professional-projects"
