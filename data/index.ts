@@ -1,14 +1,14 @@
 import aboutData from "./about.json";
 import blogData from "./blog.json";
+import engineeringApproachData from "./engineering-approach.json";
 import experienceData from "./experience.json";
 import professionalProjectsData from "./professional-projects.json";
-import proficiencyData from "./proficiencies.json";
 import projectData from "./projects.json";
 import siteData from "./site.json";
 
 const navData = [
   { text: aboutData.heading, id: "about" },
-  { text: proficiencyData.heading, id: "proficiencies" },
+  { text: engineeringApproachData.heading, id: "engineering-approach" },
   { text: experienceData.heading, id: "experience" },
   {
     text: professionalProjectsData.navigationLabel,
@@ -22,10 +22,10 @@ export type SectionId = (typeof navData)[number]["id"];
 export {
   aboutData,
   blogData,
+  engineeringApproachData,
   experienceData,
   navData,
   professionalProjectsData,
-  proficiencyData,
   projectData,
   siteData,
 };

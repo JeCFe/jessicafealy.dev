@@ -44,6 +44,19 @@ The Next.js build also checks TypeScript. Successful builds upload `out/` as a
 `static-site` artifact, retained for seven days. New runs cancel older runs for
 the same branch or pull request.
 
+## Edit Engineering Approach
+
+In Pages CMS, open **Engineering Approach** to edit the section heading and
+principle cards. Each principle has a heading, Markdown content and a decorative
+icon. Enter the exact Lucide React component name, such as `Layers`, `ShieldCheck`
+or `CodeXml`. Browse [Lucide icons](https://lucide.dev/icons) and copy the component
+name from the React example. Any icon in the installed `lucide-react` version is
+supported without changing imports; newer icons may require a package update.
+Invalid names fail validation. Icons render during the static build.
+Reorder the principles in the list to change their display order.
+The content lives in `data/engineering-approach.json` and is validated with
+`content/schemas.ts` when the homepage builds.
+
 ## Edit blog images
 
 In Pages CMS, open **Blog Posts**, select an article and expand an **Image** block

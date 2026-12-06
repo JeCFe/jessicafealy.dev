@@ -1,5 +1,42 @@
 import { describe, expect, test } from "@jest/globals";
-import { blogPostSchema, professionalProjectSchema } from "./schemas";
+import engineeringApproach from "../data/engineering-approach.json";
+import {
+  blogPostSchema,
+  engineeringApproachSchema,
+  professionalProjectSchema,
+} from "./schemas";
+
+describe("engineering approach validation", () => {
+  test("validates the checked-in principles", () => {
+    expect(
+      engineeringApproachSchema.safeParse(engineeringApproach).success,
+    ).toBe(true);
+  });
+
+  test.each(["ShieldCheck", "CodeXml", "ArrowDownAZ", "Axis3d"])(
+    "accepts %s without a local icon mapping",
+    (icon) => {
+      expect(
+        engineeringApproachSchema.safeParse({
+          ...engineeringApproach,
+          items: [{ ...engineeringApproach.items[0], icon }],
+        }).success,
+      ).toBe(true);
+    },
+  );
+
+  test.each(["unknown", "shield-check", "", "constructor", "__proto__", null])(
+    "rejects an invalid icon name (%s)",
+    (icon) => {
+      expect(
+        engineeringApproachSchema.safeParse({
+          ...engineeringApproach,
+          items: [{ ...engineeringApproach.items[0], icon }],
+        }).success,
+      ).toBe(false);
+    },
+  );
+});
 
 const project = {
   title: "Example project",

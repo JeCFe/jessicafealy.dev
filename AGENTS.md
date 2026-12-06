@@ -49,7 +49,8 @@ Pages CMS edits JSON content through `.pages.yml`.
 - `components/`: section components and reusable UI, with directory-level exports
   and the shared `components/index.ts` barrel.
 - `components/ui/`: Embla carousel and Radix dialog-based mobile sheet.
-- `data/`: site settings, biography, proficiencies, experience and personal projects.
+- `data/`: site settings, biography, engineering principles, experience and personal
+  projects.
   `data/index.ts` exports JSON data and assembles navigation entries.
 - `data/professional-projects/`: one JSON file per professional project, plus
   `types.ts` for project and content-block types.
@@ -114,9 +115,10 @@ Pages CMS edits JSON content through `.pages.yml`.
 - Render rich text through `MarkdownContent` (`react-markdown` and `remark-gfm`).
   It suppresses Markdown images; use explicit image blocks for write-up media.
   Do not enable raw HTML rendering without a clear requirement and review.
-- When adding proficiency icons, keep the asset exports,
-  `components/proficiencies/content.tsx` icon map and `.pages.yml` options aligned.
-  Unknown icon keys are currently omitted from the rendered proficiency list.
+- Engineering Approach icons use exact Lucide React component names from the
+  installed package, such as `Layers` or `ShieldCheck`. The CMS accepts a string;
+  `content/schemas.ts` validates it against Lucide's icon registry. Keep icon
+  resolution at build time so the static export includes the SVGs.
 - When adding or renaming homepage sections, update the rendered section IDs,
   `data/index.ts` navigation entries and displayed section numbers together.
   Navigation's section list and the `PageId` type derive from those entries.

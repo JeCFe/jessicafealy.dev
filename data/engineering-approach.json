@@ -1,0 +1,25 @@
+{
+  "heading": "Engineering Approach",
+  "items": [
+    {
+      "heading": "Technology Agnostic",
+      "body": "Technology choices should be driven by the problem and its constraints, rather than personal familiarity. I choose the right tools for the problem, not the other way around.",
+      "icon": "Layers"
+    },
+    {
+      "heading": "Outcome Driven",
+      "body": "I measure engineering success by the value delivered, challenging assumptions and recognising when writing software isn't the best solution.",
+      "icon": "Target"
+    },
+    {
+      "heading": "People First",
+      "body": "Effective engineering relies on collaboration, psychological safety and shared ownership, whilst recognising the diverse needs of the people we build software for.",
+      "icon": "Users"
+    },
+    {
+      "heading": "Pragmatic Engineering",
+      "body": "I balance technical quality, commercial constraints and long-term maintainability, recognising that good engineering is rarely about finding the perfect solution.",
+      "icon": "Scale"
+    }
+  ]
+}

@@ -1,20 +1,20 @@
 import {
   ContentCard,
   ContentCarousel,
+  EngineeringApproach,
   ExperienceBox,
   MarkdownContent,
   PillList,
-  Proficiencies,
   ProjectLinks,
   Section,
   Typography,
 } from "@/components";
-import { getCarouselProjects } from "@/content";
+import { engineeringApproachSchema, getCarouselProjects } from "@/content";
 import {
   aboutData,
+  engineeringApproachData,
   experienceData,
   professionalProjectsData,
-  proficiencyData,
   projectData,
 } from "@/data";
 import { ArrowRight } from "lucide-react";
@@ -22,6 +22,9 @@ import Link from "next/link";
 
 const Home = () => {
   const professionalProjects = getCarouselProjects();
+  const engineeringApproach = engineeringApproachSchema.parse(
+    engineeringApproachData,
+  );
 
   return (
     <div className="flex min-w-0 flex-col pt-20 lg:py-24">
@@ -34,11 +37,11 @@ const Home = () => {
         <MarkdownContent content={aboutData.body} />
       </Section>
       <Section
-        id="proficiencies"
-        heading={proficiencyData.heading}
+        id="engineering-approach"
+        heading={engineeringApproach.heading}
         eyebrow="02"
       >
-        <Proficiencies />
+        <EngineeringApproach items={engineeringApproach.items} />
       </Section>
       <Section id="experience" heading={experienceData.heading} eyebrow="03">
         <div className="space-y-12">

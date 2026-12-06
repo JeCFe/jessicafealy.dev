@@ -44,6 +44,7 @@ type ContentCardProps = VariantProps<typeof cardVariants> & {
   >;
   actions?: ReactNode;
   footer?: ReactNode;
+  compact?: boolean;
 };
 
 export const ContentCard = ({
@@ -55,6 +56,7 @@ export const ContentCard = ({
   imageLayout = "side",
   actions,
   footer,
+  compact = false,
   interactive = false,
 }: ContentCardProps) => {
   const imageSrc = image?.trim();
@@ -85,10 +87,15 @@ export const ContentCard = ({
             )}
           />
         )}
-        <div className="p-6 sm:p-8">
+        <div className={compact ? "p-5" : "p-6 sm:p-8"}>
           {eyebrow}
           <div className="flex items-start justify-between gap-4">
-            <Typography as="h3">{heading}</Typography>
+            <Typography
+              as="h3"
+              className={compact ? "!text-lg leading-7" : undefined}
+            >
+              {heading}
+            </Typography>
             {actions}
           </div>
           {children}
