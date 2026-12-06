@@ -1,46 +1,20 @@
-export type ProjectStatus = "draft" | "published";
+import type { z } from "zod";
+import type {
+  markdownBlockSchema,
+  professionalProjectSchema,
+  projectContentBlockSchema,
+  projectImageBlockSchema,
+  projectMetadataSchema,
+  statusSchema,
+  videoBlockSchema,
+} from "../../content/schemas";
 
-export type MarkdownBlock = {
-  type: "markdown";
-  content: string;
-};
-
-export type ImageBlock = {
-  type: "image";
-  image: string;
-  alt: string;
-  caption: string;
-};
-
-export type VideoBlock = {
-  type: "video";
-  video: string;
-  poster?: string | null;
-  caption: string;
-};
-
-export type ProjectMetadata = {
-  role?: string | null;
-  scope?: string | null;
-  techStack?: string | null;
-};
-
-export type ProfessionalProjectBlock = MarkdownBlock | ImageBlock | VideoBlock;
-
-export type ProfessionalProject = {
-  title: string;
-  slug: string;
-  carouselSummary: string;
-  image?: string | null;
-  imageAlt?: string | null;
-  status: ProjectStatus;
-  showInCarousel: boolean;
-  order: number;
-  hasWriteUp: boolean;
-  showTableOfContents: boolean;
-  metadata?: ProjectMetadata | null;
-  pageSummary?: string | null;
-  linkLabel?: string | null;
-  linkHref?: string | null;
-  content?: ProfessionalProjectBlock[];
-};
+export type ProjectStatus = z.infer<typeof statusSchema>;
+export type MarkdownBlock = z.infer<typeof markdownBlockSchema>;
+export type ImageBlock = z.infer<typeof projectImageBlockSchema>;
+export type VideoBlock = z.infer<typeof videoBlockSchema>;
+export type ProjectMetadata = z.infer<typeof projectMetadataSchema>;
+export type ProfessionalProjectBlock = z.infer<
+  typeof projectContentBlockSchema
+>;
+export type ProfessionalProject = z.infer<typeof professionalProjectSchema>;

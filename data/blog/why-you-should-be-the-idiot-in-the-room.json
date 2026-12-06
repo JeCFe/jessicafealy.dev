@@ -10,7 +10,7 @@
     },
     {
       "type": "image",
-      "image": "/images/patQaE3.png",
+      "image": "/images/patQaE3.webp",
       "alt": "Patrick Star raises his hand and asks, ‘Is mayonnaise an instrument?’",
       "size": "small",
       "alignment": "center"
@@ -21,7 +21,7 @@
     }
   ],
   "status": "published",
-  "heroImage": "/images/ten-thousand.png",
+  "heroImage": "/images/ten-thousand.webp",
   "heroAlt": "An xkcd comic about explaining something to someone who is hearing about it for the first time.",
   "heroCaption": "[xkcd #1053: “Ten Thousand”](https://xkcd.com/1053/) by Randall Munroe."
 }

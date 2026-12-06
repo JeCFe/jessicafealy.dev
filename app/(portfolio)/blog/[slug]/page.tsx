@@ -122,10 +122,14 @@ const BlogPostPage = async ({ params }: BlogPostPageProps) => {
                 )}
                 key={`image-${index}`}
               >
-                <ContentImage
+                {/* Native sizing preserves uploaded image proportions on the static site. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={block.image}
                   alt={block.alt}
-                  frameClassName="aspect-[4/3] w-full rounded-2xl"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full rounded-2xl"
                 />
                 {block.caption && (
                   <Typography as="figcaption" className="mt-3">

@@ -20,6 +20,30 @@ npm start
 
 This builds the static site into `out/` and serves it locally.
 
+## Validate content and run checks
+
+```sh
+npm test
+npm run lint
+npm run build
+```
+
+Blog posts and professional projects are validated with Zod schemas in
+`content/schemas.ts`. Their TypeScript types are inferred from these schemas.
+Validation errors identify the JSON filename and field, including nested content
+blocks. Drafts are validated too. Publication dates must be real calendar dates
+in `YYYY-MM-DD` format; hero captions remain optional.
+
+The Jest tests in `content/` cover content rules, defaults, error messages,
+ordering and publication filtering, and validate the checked-in content.
+
+The GitHub Actions CI workflow runs on Node.js 22 for pull requests targeting
+`main` and pushes to `main`, and can also be run manually. It installs locked
+dependencies with `npm ci`, runs lint and tests, then builds the static site.
+The Next.js build also checks TypeScript. Successful builds upload `out/` as a
+`static-site` artifact, retained for seven days. New runs cancel older runs for
+the same branch or pull request.
+
 ## Edit blog images
 
 In Pages CMS, open **Blog Posts**, select an article and expand an **Image** block

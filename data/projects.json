@@ -107,7 +107,7 @@
     },
     {
       "heading": "Book Repo",
-      "image": "/projects/book-repo.jpg",
+      "image": "/projects/book-repo.webp",
       "imageAlt": "The Book Repository homepage with reading journey information and expandable questions",
       "imageLayout": "wide",
       "body": "A full-stack product for organising and exploring a personal book collection, tracking reading goals and discovering recommendations. It combines Open Library data with Auth0 authentication and Azure-hosted application services and storage.",
