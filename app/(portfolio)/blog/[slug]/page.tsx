@@ -1,4 +1,4 @@
-import { ContentImage, MarkdownContent, Typography } from "@/components";
+import { MarkdownContent, Typography } from "@/components";
 import type { BlogImageBlock } from "@/content";
 import { getBlogPostBySlug, getPublishedBlogPosts } from "@/content";
 import { blogData, siteData } from "@/data";
@@ -87,13 +87,15 @@ const BlogPostPage = async ({ params }: BlogPostPageProps) => {
         </header>
         {post.heroImage && (
           <figure className="mt-12">
-            <ContentImage
+            {/* Native sizing keeps rounded corners on the image at any aspect ratio. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={post.heroImage}
               alt={post.heroAlt ?? ""}
-              frameClassName="aspect-[462/316] w-full rounded-3xl"
-              className="object-contain"
-              priority
+              className="block h-auto w-full rounded-3xl"
               loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
             {post.heroCaption && (
               <Typography as="figcaption" className="mt-3">

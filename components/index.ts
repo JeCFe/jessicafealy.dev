@@ -1,6 +1,7 @@
 export { ContentCard } from "./content-card";
 export { ContentCarousel } from "./content-carousel";
 export { ContentImage } from "./content-image";
+export { EngineeringApproach } from "./engineering-approach";
 export { ExperienceBox } from "./experience-box";
 export { ExternalLink } from "./external-link";
 export { Introduction } from "./introduction";
@@ -9,7 +10,6 @@ export type { MarkdownHeading } from "./markdown-content";
 export { Navigation } from "./navigation";
 export type { PageId } from "./page-id";
 export { Pill, PillList } from "./pill";
-export { Proficiencies } from "./proficiencies";
 export { ProjectContent } from "./project-content";
 export { ProjectLinks } from "./project-links";
 export { ProjectMetadata } from "./project-metadata";

@@ -121,11 +121,6 @@ content:
             label: Opens in a New Tab
             type: string
             required: true
-          - name: proficiencyLinkLabel
-            label: Proficiency Link Label
-            type: string
-            required: true
-            description: Use {name} where the proficiency name should appear.
           - name: projectLinks
             label: Project Link Labels
             type: object
@@ -227,8 +222,10 @@ content:
     view:
       fields: [title, date, status]
       primary: title
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Title
@@ -337,63 +334,40 @@ content:
                     - name: right
                       label: Right
 
-  - name: proficiencies
-    label: Proficiencies
+  - name: engineeringApproach
+    label: Engineering Approach
     type: file
-    path: data/proficiencies.json
+    path: data/engineering-approach.json
     fields:
       - name: heading
         label: Heading
         type: string
+        required: true
       - name: items
-        label: Proficiencies
+        label: Principles
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{name}"
+            summary: "{heading}"
         fields:
-          - name: name
-            label: Name
+          - name: heading
+            label: Heading
             type: string
-          - name: href
-            label: Documentation URL
-            type: string
+            required: true
+          - name: body
+            label: Content
+            type: rich-text
+            required: true
+            options:
+              format: markdown
+              media: false
           - name: icon
             label: Icon
-            type: select
-            options:
-              values:
-                - name: auth0
-                  label: Auth0
-                - name: azure
-                  label: Azure
-                - name: csharp
-                  label: C#
-                - name: cypress
-                  label: Cypress
-                - name: docker
-                  label: Docker
-                - name: dotnet
-                  label: .NET
-                - name: git
-                  label: Git
-                - name: javascript
-                  label: JavaScript
-                - name: jest
-                  label: Jest
-                - name: nextjs
-                  label: Next.js
-                - name: react
-                  label: React
-                - name: sqlserver
-                  label: SQL Server
-                - name: tailwind
-                  label: Tailwind CSS
-                - name: typescript
-                  label: TypeScript
-                - name: xunit
-                  label: xUnit
+            type: string
+            required: true
+            description: "Use the exact Lucide React component name, such as Layers, ShieldCheck or CodeXml. Browse https://lucide.dev/icons and copy the name from the React example. Available icons depend on the installed lucide-react version."
+
   - name: experience
     label: Experience
     type: file
@@ -458,11 +432,11 @@ content:
           - name: roles
             label: Roles and Promotions
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{jobTitle}"
             required: true
-            collapsible:
-              collapsed: true
-              summary: "{jobTitle}"
             fields:
               - name: jobTitle
                 label: Job Title
@@ -480,10 +454,10 @@ content:
               - name: additionalRoles
                 label: Additional Roles
                 type: object
-                list: true
-                collapsible:
-                  collapsed: true
-                  summary: "{jobTitle}"
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{jobTitle}"
                 fields:
                   - name: jobTitle
                     label: Job Title
@@ -653,8 +627,10 @@ content:
     view:
       fields: [title, status, showInCarousel, hasWriteUp, order]
       primary: title
-      sort: order
-      order: desc
+      sort: [order]
+      default:
+        sort: order
+        order: desc
     fields:
       - name: title
         label: Title

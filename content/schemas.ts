@@ -1,8 +1,27 @@
+import { icons } from "lucide-react";
 import { z } from "zod";
 
 const requiredText = z
   .string()
   .refine((text) => text.trim().length > 0, "Must not be blank.");
+
+export const engineeringApproachSchema = z.object({
+  heading: requiredText,
+  items: z
+    .array(
+      z.object({
+        heading: requiredText,
+        body: requiredText,
+        icon: z.custom<keyof typeof icons>(
+          (name) => typeof name === "string" && Object.hasOwn(icons, name),
+          "Use a Lucide React icon name, such as Layers or ShieldCheck.",
+        ),
+      }),
+    )
+    .min(1, "Add at least one principle."),
+});
+
+export type EngineeringApproach = z.infer<typeof engineeringApproachSchema>;
 
 const optionalText = z
   .string()

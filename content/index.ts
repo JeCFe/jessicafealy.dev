@@ -3,6 +3,9 @@ import path from "node:path";
 import type { z } from "zod";
 import { blogPostSchema, professionalProjectSchema } from "./schemas";
 
+export { engineeringApproachSchema } from "./schemas";
+export type { EngineeringApproach } from "./schemas";
+
 const projectDirectory = path.join(
   process.cwd(),
   "data",
