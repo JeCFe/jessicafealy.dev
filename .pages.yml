@@ -222,8 +222,10 @@ content:
     view:
       fields: [title, date, status]
       primary: title
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Title
@@ -430,11 +432,11 @@ content:
           - name: roles
             label: Roles and Promotions
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{jobTitle}"
             required: true
-            collapsible:
-              collapsed: true
-              summary: "{jobTitle}"
             fields:
               - name: jobTitle
                 label: Job Title
@@ -452,10 +454,10 @@ content:
               - name: additionalRoles
                 label: Additional Roles
                 type: object
-                list: true
-                collapsible:
-                  collapsed: true
-                  summary: "{jobTitle}"
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{jobTitle}"
                 fields:
                   - name: jobTitle
                     label: Job Title
@@ -625,8 +627,10 @@ content:
     view:
       fields: [title, status, showInCarousel, hasWriteUp, order]
       primary: title
-      sort: order
-      order: desc
+      sort: [order]
+      default:
+        sort: order
+        order: desc
     fields:
       - name: title
         label: Title
