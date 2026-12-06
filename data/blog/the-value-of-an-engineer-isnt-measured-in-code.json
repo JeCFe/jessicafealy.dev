@@ -18,7 +18,7 @@
     },
     {
       "type": "image",
-      "image": "/images/jurassic-park-could-vs-should.jpg",
+      "image": "/images/jurassic-park-could-vs-should.webp",
       "alt": "Ian Malcolm in Jurassic Park (1993), with the words: “Your scientists were so preoccupied with whether or not they could… they didn’t stop to think if they should.”",
       "alignment": "center"
     },
@@ -32,6 +32,6 @@
     }
   ],
   "status": "published",
-  "heroImage": "/images/engineer-value-gru-meme.png",
+  "heroImage": "/images/engineer-value-gru-meme.webp",
   "heroAlt": "Four-panel Gru meme: “Define your value as an engineer by the code you write”; “Use tools that write code for you”; “Question your own value as an engineer”; Gru looks back at the repeated final step."
 }
