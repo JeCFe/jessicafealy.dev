@@ -3,23 +3,33 @@
   "items": [
     {
       "heading": "Technology Agnostic",
-      "body": "Technology choices should be driven by the problem and its constraints, rather than personal familiarity. I choose the right tools for the problem, not the other way around.",
+      "body": "My expertise lies in the underlying engineering principles and patterns rather than *just* their implementation in a particular language or framework. The tools we use may change, but much of the knowledge and experience we develop as engineers is transferable.",
       "icon": "Layers"
     },
     {
-      "heading": "Outcome Driven",
-      "body": "I measure engineering success by the value delivered, challenging assumptions and recognising when writing software isn't the best solution.",
-      "icon": "Target"
-    },
-    {
       "heading": "People First",
-      "body": "Effective engineering relies on collaboration, psychological safety and shared ownership, whilst recognising the diverse needs of the people we build software for.",
+      "body": "I strongly believe in championing diversity and creating an inclusive environment where every voice is heard, regardless of seniority or discipline. We should give people the opportunity to challenge themselves, make mistakes and learn from them. Part of our responsibility as engineers is to uplift those around us and support their growth.",
       "icon": "Users"
     },
     {
+      "heading": "End-to-End Ownership",
+      "body": "Engineering ownership is about taking responsibility for the work we deliver, not just the code we write. That means being accountable for our technical decisions, taking responsibility for the quality of our work and actively engaging with stakeholders throughout delivery. Ownership isn't about doing everything ourselves, but ensuring that the work we take on is seen through to completion.",
+      "icon": "ClipboardCheck"
+    },
+    {
       "heading": "Pragmatic Engineering",
-      "body": "I balance technical quality, commercial constraints and long-term maintainability, recognising that good engineering is rarely about finding the perfect solution.",
+      "body": "The best technical solution isn't always the right solution. Part of being an engineer is understanding the commercial and technical constraints we're working within and making informed trad offs. We should build software that's easy to change without introducing complexity for problems we don't yet have.",
       "icon": "Scale"
+    },
+    {
+      "heading": "Continuous Learning",
+      "body": "Part of being a good engineer is recognising the limitations of our own knowledge. Regardless of our experience or seniority, we should remain curious, be willing to challenge our own understanding and recognise that there's always something we can learn from the people around us.",
+      "icon": "BookOpen"
+    },
+    {
+      "heading": "Stakeholder Management",
+      "body": "Effective stakeholder management is about building trust and finding a middle ground between competing priorities. As engineers, we need to understand what matters to our stakeholders, communicate technical considerations in a way that's meaningful to them and give them the information they need to make informed decisions.",
+      "icon": "MessagesSquare"
     }
   ]
 }
